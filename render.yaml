@@ -1,3 +1,4 @@
+
 services:
   - type: web
     name: receipts-please-invoicehub
@@ -12,6 +13,9 @@ services:
         generateValue: true
       - key: DATABASE_PATH
         value: /data/invoicehub.db
+      - key: VAULT_URL
+        value: http://receipts-please-vault:9000/flag
+
   - type: pserv
     name: receipts-please-vault
     runtime: docker
