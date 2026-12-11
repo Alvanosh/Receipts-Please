@@ -1,0 +1,18 @@
+# Deploy InvoiceHub as a Docker Web Service.
+# For production CTF hosting, deploy vault as a private service on the same private network.
+services:
+  - type: web
+    name: receipts-please-invoicehub
+    runtime: docker
+    dockerfilePath: ./invoicehub/Dockerfile
+    dockerContext: ./invoicehub
+    healthCheckPath: /health
+    envVars:
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: BUSINESS_API_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /data/invoicehub.db
+      - key: VAULT_URL
+        value: http://receipts-please-vault:9000/flag

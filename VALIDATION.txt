@@ -1,0 +1,6 @@
+Validation status at package creation:
+- Flask application syntax: pending runtime validation.
+- PHP: not used.
+- Static route and source review: completed.
+- Docker build and live end-to-end exploit: must be run in the target Docker environment before release.
+- Decimal IPv4 behavior depends on the container resolver/libc; verify with the included solver. If that route fails in your runtime, the redirect chain is the portable intended bypass.

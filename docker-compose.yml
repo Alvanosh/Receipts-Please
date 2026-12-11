@@ -1,0 +1,31 @@
+services:
+  invoicehub:
+    build: ./invoicehub
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: "5000"
+      DATABASE_PATH: /data/invoicehub.db
+      SESSION_SECRET: local-organizer-session-secret
+      BUSINESS_API_KEY: ih_live_business_7c91d2e8f0a44b6b
+    volumes:
+      - invoicehub_data:/data
+    depends_on: [vault]
+    networks: [challenge_net]
+  vault:
+    build: ./vault
+    environment:
+      PORT: "9000"
+      CTF_FLAG: ${CTF_FLAG:-OXCODE{RECEIPTS_PLEASE_INTERNAL_ARCHIVE}}
+    expose: ["9000"]
+    networks:
+      challenge_net:
+        ipv4_address: 172.28.0.10
+networks:
+  challenge_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+volumes:
+  invoicehub_data:
